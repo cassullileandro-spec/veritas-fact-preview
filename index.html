@@ -221,8 +221,7 @@ p{margin:0 0 16px}.wrap{max-width:1180px;margin:0 auto}.narrow{max-width:760px;m
 .pil div{background:rgba(255,255,255,.06);border:1px solid rgba(226,184,90,.35);border-radius:20px;padding:22px}
 .pil .n{font:400 40px/1 Marcellus,Georgia,serif;color:var(--gold)}.pil h3{color:#fff;margin-top:10px}.pil p{color:#C8D9CE;margin:0;font-size:var(--type-body)}
 .steps{display:grid;gap:12px;margin-top:20px}
-.step{display:grid;grid-template-columns:56px minmax(0,1fr) 20px;gap:16px;align-items:start;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:16px 18px;cursor:pointer;color:inherit;text-align:left;font:inherit;margin-left:var(--o,0);width:calc(100% - var(--o,0%))}
-.step:nth-child(2){--o:4%}.step:nth-child(3){--o:8%}.step:nth-child(4){--o:12%}.step:nth-child(5){--o:16%}
+.step{display:grid;grid-template-columns:56px minmax(0,1fr) 20px;gap:16px;align-items:start;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:16px 18px;cursor:pointer;color:inherit;text-align:left;font:inherit;width:100%}
 .step .n{width:56px;height:56px;border-radius:16px;background:var(--gold);color:#0C2B1F;display:grid;place-items:center;font:800 24px Montserrat,sans-serif}
 .step h3{margin:4px 0;color:#fff}.step p{margin:0;color:#C8D9CE;font-size:var(--type-body)}
 .step::after{content:"+";color:var(--gold);font-size:24px;line-height:1.3}.step[aria-expanded=true]::after{content:"−"}.step .more{display:none;color:#EDF2EE;font-size:var(--type-body)}
@@ -231,7 +230,7 @@ p{margin:0 0 16px}.wrap{max-width:1180px;margin:0 auto}.narrow{max-width:760px;m
 .proof{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;margin-top:32px}
 .proof img{width:100%;height:auto;border-radius:16px;display:block}
 @media(min-width:761px){.pil>div{display:grid;grid-template-rows:subgrid;grid-row:span 3;row-gap:0}}
-@media(max-width:760px){.pil{grid-template-columns:1fr}.step{--o:0%!important;grid-template-columns:46px minmax(0,1fr) 16px;gap:12px;padding:16px}.step .n{width:46px;height:46px;font-size:20px}.proof{grid-template-columns:1fr}}
+@media(max-width:760px){.pil{grid-template-columns:1fr}.step{grid-template-columns:46px minmax(0,1fr) 16px;gap:12px;padding:16px}.step .n{width:46px;height:46px;font-size:20px}.proof{grid-template-columns:1fr}}
 </style>
 <section class="band dark" id="metodo"><div class="wrap">
   <h2>Você não precisa de sorte, indicação ou experiência. Precisa de um método que já levou mais de 3.000 alunos pelo mesmo caminho.</h2>
