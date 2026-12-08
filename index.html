@@ -350,17 +350,18 @@ p{margin:0 0 16px}.wrap{max-width:1180px;margin:0 auto}.narrow{max-width:760px;m
 
 <style>
 .bx{display:grid;gap:0;margin-top:32px}
-.brow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 32px;align-items:center;background:var(--forest2);color:#EDF2EE;border:1px solid rgba(226,184,90,.35);border-radius:28px;padding:var(--card-space);box-shadow:0 30px 60px -44px rgba(12,43,31,.55);text-align:center}
-.brow .rib{grid-column:1/-1;justify-self:center;background:var(--alert);color:#fff;font:800 12px/1 Montserrat,sans-serif;letter-spacing:.06em;padding:9px 13px;border-radius:6px}
-.brow .bonus-copy{grid-column:1;grid-row:2}.brow .art{grid-column:2;grid-row:2}
-.brow h3{margin-bottom:16px;color:#fff}.brow p{font-size:var(--type-body);line-height:var(--line-body);color:#C8D9CE}.brow .prob{font-weight:500;color:#EDF2EE}
-.brow ul{list-style:none;padding:0;margin:0 auto 24px;display:grid;gap:8px;width:fit-content;max-width:100%;text-align:left}.brow li::before{content:"✓ ";color:var(--gold);font-weight:800}
+.brow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 32px;align-items:center;background:var(--forest2);color:#EDF2EE;border:1px solid rgba(226,184,90,.35);border-radius:28px;padding:var(--card-space);box-shadow:0 30px 60px -44px rgba(12,43,31,.55);text-align:left}
+.brow .rib{grid-column:1/-1;justify-self:start;background:var(--alert);color:#fff;font:800 12px/1 Montserrat,sans-serif;letter-spacing:.06em;padding:9px 13px;border-radius:6px}
+.brow .bonus-copy{grid-column:1;grid-row:2}.brow .art{grid-column:2;grid-row:2;justify-items:start}.brow .art figcaption{text-align:left}
+.brow h3{font:400 32px/40px Marcellus,Georgia,serif;margin-bottom:16px;color:var(--gold)}.brow p{font-size:var(--type-body);line-height:var(--line-body);color:#C8D9CE}.brow .prob{font-weight:500;color:#EDF2EE}
+.brow ul{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:8px;width:fit-content;max-width:100%;text-align:left}.brow li::before{content:"✓ ";color:var(--gold);font-weight:800}
 .art,.gift-art{margin:0;display:grid;gap:12px;justify-items:center;width:100%}.mockup{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain}
 .art figcaption,.gift-art figcaption{font:400 var(--type-small)/var(--line-small) Montserrat,sans-serif;color:#B9C9BF;text-align:center}
-.pr{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 12px;border-top:1px dashed rgba(226,184,90,.35);padding-top:14px}.pr s{color:#B9C9BF}.pr b{font:800 28px/36px Montserrat,sans-serif;color:var(--gold)}.pr span{flex-basis:100%;font-size:var(--type-small);color:#B9C9BF}
+.pr{display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:8px 12px;border-top:1px dashed rgba(226,184,90,.35);padding-top:14px}.pr s{color:#B9C9BF}.pr b{font:800 28px/36px Montserrat,sans-serif;color:var(--gold)}.pr span{flex-basis:100%;font-size:var(--type-small);color:#B9C9BF}
 .bmore{text-align:center;font:700 var(--type-h3)/var(--line-h3) Montserrat,sans-serif;color:var(--cog);padding:32px 0}
 .tot2{text-align:center;margin-top:32px;font:600 var(--type-lead)/var(--line-lead) Montserrat,sans-serif}.tot2 b{color:var(--positive)}
-@media(max-width:860px){.brow{grid-template-columns:1fr;gap:24px}.brow .bonus-copy{grid-column:1;grid-row:2}.brow .art{grid-column:1;grid-row:3;max-width:600px;justify-self:center}}
+@media(max-width:760px){.brow h3{font-size:28px;line-height:36px}}
+@media(max-width:860px){.brow{grid-template-columns:1fr;gap:24px}.brow .bonus-copy{grid-column:1;grid-row:2}.brow .art{grid-column:1;grid-row:3;max-width:600px;justify-self:start}}
 </style>
 <section class="band" id="bonus"><div class="wrap">
   <h2><span style="color:var(--danger-text)">Mas ainda não acabou!</span> Entrando nesta turma, você ganha 3 cursos avançados de presente.</h2>
