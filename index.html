@@ -260,15 +260,18 @@ p{margin:0 0 16px}.wrap{max-width:1180px;margin:0 auto}.narrow{max-width:760px;m
 
 
 <style>
-.who{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:24px}
-.who button{min-height:76px;border-radius:16px;border:1.5px solid rgba(255,255,255,.22);background:rgba(255,255,255,.04);color:#fff;font:600 var(--type-body)/var(--line-body) Montserrat,sans-serif;cursor:pointer;padding:10px}
-.who button[aria-pressed=true]{background:var(--gold);color:#0C2B1F;border-color:var(--gold)}
-.whoAns{text-align:center;margin-top:24px;background:#F4F0E8;color:#1A1D1B;border-radius:20px;padding:24px 26px;font-size:var(--type-body);min-height:120px}.whoAns b{display:block;font-size:var(--type-h3);line-height:var(--line-h3);margin-bottom:6px;color:#0C2B1F}
-@media(max-width:860px){.who{grid-template-columns:1fr 1fr}.who button:last-child{grid-column:1/-1}}
+.who-wrap{max-width:1060px}.who-layout{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;margin-top:32px}
+.who{display:grid;gap:12px}
+.who button{display:flex;align-items:center;gap:14px;min-height:64px;border-radius:16px;border:1.5px solid rgba(255,255,255,.22);background:rgba(255,255,255,.04);color:#fff;font:600 var(--type-body)/var(--line-body) Montserrat,sans-serif;text-align:left;cursor:pointer;padding:16px 20px}
+.who button::before{content:"";flex:0 0 20px;height:20px;border:2px solid currentColor;border-radius:50%;opacity:.65}
+.who button[aria-pressed=true]{background:var(--gold);color:#0C2B1F;border-color:var(--gold)}.who button[aria-pressed=true]::before{background:currentColor;box-shadow:inset 0 0 0 4px var(--gold);opacity:1}
+.whoAns{display:flex;flex-direction:column;justify-content:center;text-align:left;background:#F4F0E8;color:#1A1D1B;border-radius:20px;padding:32px;font-size:var(--type-body);line-height:var(--line-body)}.whoAns b{display:block;font-size:var(--type-h3);line-height:var(--line-h3);margin-bottom:16px;color:#0C2B1F}
+@media(max-width:760px){.who-layout{grid-template-columns:1fr;gap:24px}.who button{padding:16px}.whoAns{padding:24px}}
 </style>
-<section class="band dark"><div class="narrow">
+<section class="band dark"><div class="wrap who-wrap">
   <h2>A FACT serve só para contadores?</h2>
   <p class="mute section-intro">Não. Escolha a sua formação e veja o seu caminho.</p>
+  <div class="who-layout">
   <div class="who" id="who" role="group" aria-label="Sua formação">
     <button type="button" aria-pressed="true">Sou contador(a) com CRC ativo</button>
     <button type="button" aria-pressed="false">Sou contador(a) sem CRC ativo</button>
@@ -277,6 +280,7 @@ p{margin:0 0 16px}.wrap{max-width:1180px;margin:0 auto}.narrow{max-width:760px;m
     <button type="button" aria-pressed="false">Nunca fiz cálculo trabalhista</button>
   </div>
   <div class="whoAns" id="whoAns" aria-live="polite"></div>
+  </div>
 
   <div class="ctaRow cta2"><a class="btn go2" href="#liberar">Quero começar na FACT</a><p class="push">⚡ <b>Seja rápido!</b> Não procrastine: clique no botão antes que seja tarde.</p></div>
 </div></section>
