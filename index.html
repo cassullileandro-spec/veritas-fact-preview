@@ -26,14 +26,14 @@ p{margin:0 0 16px}.wrap{max-width:1180px;margin:0 auto}.narrow{max-width:760px;m
 .band>:is(.wrap,.narrow)>:first-child{margin-top:0}.band>:is(.wrap,.narrow)>:last-child{margin-bottom:0}
 .section-intro{max-width:760px;margin:0 auto 32px;text-align:center}
 .section-head{display:grid;justify-items:center;gap:24px;text-align:center}.section-head h2{margin-bottom:0}
-.offer h2,.fer h2,.guar h2{text-align:left}.guar .section-intro,.fer .section-intro{text-align:left;margin-inline:0}
+.offer h2,.fer h2{text-align:left}.fer .section-intro{text-align:left;margin-inline:0}
 @media(max-width:860px){.offer h2{text-align:center}}
-@media(max-width:760px){.fer h2,.guar h2,.guar .section-intro,.fer .section-intro{text-align:center}}.dark{background:var(--forest);color:#EDF2EE}.dark .mute{color:#B9C9BF}.mute{color:var(--mute)}.small{font-size:var(--type-small);line-height:var(--line-small)}.center{text-align:center}
+@media(max-width:760px){.fer h2,.fer .section-intro{text-align:center}}.dark{background:var(--forest);color:#EDF2EE}.dark .mute{color:#B9C9BF}.mute{color:var(--mute)}.small{font-size:var(--type-small);line-height:var(--line-small)}.center{text-align:center}
 .lead{font-size:var(--type-lead);line-height:var(--line-lead);font-weight:600;color:var(--heading)}.dark .lead{color:#fff}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:7px 16px;border-radius:999px;background:var(--cta);color:#062C17;font:700 var(--type-button)/var(--line-button) Montserrat,sans-serif;text-decoration:none;border:0;cursor:pointer;text-align:center;box-shadow:0 10px 24px -10px rgba(30,143,78,.7);transition:transform .15s,background .15s}
 .btn:hover{background:var(--cta2);transform:translateY(-1px)}:focus-visible{outline:3px solid var(--focus);outline-offset:4px}.dark :focus-visible,.hero :focus-visible,.formbox:focus-visible,.modal :focus-visible{outline-color:var(--gold)}
 .ctaRow{margin-top:32px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
-.cta2{align-items:center;text-align:center}.guar>.cta2,.fer>.cta2{grid-column:1/-1;margin-top:0}
+.cta2{align-items:center;text-align:center}.fer>.cta2{grid-column:1/-1;margin-top:0}
 .push{margin:2px 0 0;font-size:var(--type-small);line-height:var(--line-small);color:var(--mute);max-width:520px}.push b{color:var(--danger-text)}
 .dark .push,.guar .push,.end .push{color:#C8D9CE}.dark .push b,.end .push b{color:#FF8A8D}
 #liberar.flash{animation:flash .9s ease 2}@keyframes flash{0%,100%{box-shadow:0 0 0 0 rgba(226,184,90,0)}50%{box-shadow:0 0 0 10px rgba(226,184,90,.55)}}
@@ -566,12 +566,17 @@ p{margin:0 0 16px}.wrap{max-width:1180px;margin:0 auto}.narrow{max-width:760px;m
 </div></section>
 
 <style>
-.guar{display:grid;grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr);gap:clamp(24px,5vw,64px);align-items:center;row-gap:32px}
-.seal2{width:min(100%,290px);height:auto;display:block;margin:0 auto;filter:drop-shadow(0 22px 30px rgba(0,0,0,.45))}
-.promise{background:rgba(255,255,255,.07);border-radius:18px;padding:20px 22px;margin-top:18px}
-@media(max-width:760px){.guar{grid-template-columns:1fr;text-align:center}.seal2{width:210px}.promise{text-align:center}}
+.guar{display:grid;grid-template-columns:240px minmax(0,1fr);gap:40px 48px;align-items:center;max-width:1060px}
+.guar-head{grid-column:1/-1;grid-row:1;text-align:center}.guar-head h2{max-width:900px}.guar-head .section-intro{margin-bottom:0}
+.seal2{grid-column:1;grid-row:2;width:min(100%,220px);height:auto;display:block;margin:0 auto;filter:drop-shadow(0 16px 24px rgba(0,0,0,.3))}
+.guar-copy{grid-column:2;grid-row:2}.guar-copy>p{margin-bottom:0}
+.promise{background:rgba(255,255,255,.06);border:1px solid rgba(226,184,90,.3);border-radius:20px;padding:24px;margin-top:24px}
+.promise h3{font:400 28px/36px Marcellus,Georgia,serif;margin-bottom:12px}
+.guar-copy .ctaRow{align-items:flex-start;text-align:left;margin-top:24px}.guar-copy .push{max-width:100%;text-wrap:balance}
+@media(max-width:860px){.guar{grid-template-columns:200px minmax(0,1fr);column-gap:32px}}
+@media(max-width:760px){.guar{grid-template-columns:1fr;gap:24px}.seal2{grid-column:1;grid-row:2;width:168px}.guar-copy{grid-column:1;grid-row:3}.promise{padding:24px}.promise h3{font-size:24px;line-height:32px}.guar-copy .ctaRow{align-items:stretch;text-align:center}.guar-copy .push{margin-inline:auto}}
 </style>
-<section class="band dark"><div class="wrap guar">
+<section class="band dark" id="garantia"><div class="wrap guar">
   <svg class="seal2" viewBox="0 0 260 300" role="img" aria-label="Selo: garantia de satisfação incondicional, 7 dias">
     <defs><linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6DC8C"/><stop offset=".45" stop-color="#D9A93F"/><stop offset=".7" stop-color="#F3D27A"/><stop offset="1" stop-color="#A97A22"/></linearGradient>
     <path id="arc" d="M130 130 m-78 0 a78 78 0 1 1 156 0 a78 78 0 1 1 -156 0"/></defs>
@@ -584,14 +589,15 @@ p{margin:0 0 16px}.wrap{max-width:1180px;margin:0 auto}.narrow{max-width:760px;m
     <text x="130" y="140" text-anchor="middle" font-family="Marcellus,Georgia,serif" font-size="64" fill="#fff">7</text>
     <text x="130" y="166" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="15" letter-spacing="4" fill="#E2B85A">DIAS</text>
   </svg>
-  <div>
+  <div class="guar-head">
     <h2>Garantia de satisfação incondicional</h2>
     <p class="lead section-intro">Eu quero você satisfeito, seja com a formação ou com seu dinheiro de volta.</p>
+  </div>
+  <div class="guar-copy">
     <p class="mute">Entre, assista às aulas, participe da primeira mentoria. Se em até 7 dias você sentir que não é para você, devolvemos 100% do valor, sem burocracia e sem precisar explicar o motivo.</p>
     <div class="promise"><h3 style="color:var(--gold)">E ainda tem o Compromisso Primeiro Cálculo</h3><p class="mute" style="margin:0">Se você seguir o Método Veritas e não fizer o seu primeiro trabalho remunerado em 6 meses, refaz a mentoria de 6 semanas na turma seguinte, sem custo.</p></div>
+    <div class="ctaRow cta2"><a class="btn go2" href="#liberar">Quero entrar com garantia</a><p class="push">⚡ <b>A primeira mentoria é na quarta, 16/12.</b> Garanta o seu lugar antes que comece.</p></div>
   </div>
-
-  <div class="ctaRow cta2"><a class="btn go2" href="#liberar">Quero entrar com garantia</a><p class="push">⚡ <b>A primeira mentoria é na quarta, 16/12.</b> Garanta o seu lugar antes que comece.</p></div>
 </div></section>
 
 <style>
