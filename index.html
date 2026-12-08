@@ -286,9 +286,11 @@ p{margin:0 0 16px}.wrap{max-width:1180px;margin:0 auto}.narrow{max-width:760px;m
 </div></section>
 
 <style>
-.phase{margin-top:32px}.phase h3{text-align:center}.phase h3 span{display:block;margin-top:8px;font:400 var(--type-body)/var(--line-body) Montserrat,sans-serif;color:var(--mute)}
-.covers{display:flex;justify-content:safe center;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 0 12px}
-.covers img{flex:0 0 auto;width:clamp(132px,15vw,170px);height:auto;border-radius:12px;scroll-snap-align:start;box-shadow:0 10px 20px -12px rgba(0,0,0,.5)}
+.phase{margin-top:48px}.phase h3{text-align:center}.phase h3 span{display:block;margin-top:8px;font:400 var(--type-body)/var(--line-body) Montserrat,sans-serif;color:var(--mute)}
+.phase-head{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:24px;margin-bottom:24px}.phase-head h3{grid-column:2;margin:0}.phase-head .nav{justify-self:end}
+@media(max-width:860px){.phase-head{grid-template-columns:1fr;gap:16px}.phase-head h3{grid-column:1}.phase-head .nav{justify-self:center}}
+.covers{display:flex;justify-content:safe center;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 20px;scroll-padding-inline:2px;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+.covers img{flex:0 0 auto;width:clamp(240px,26vw,320px);height:auto;border-radius:16px;scroll-snap-align:start;box-shadow:0 10px 20px -12px rgba(0,0,0,.5)}
 .circle{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center;margin-top:48px;background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:var(--card-space)}
 .circle img{width:100%;height:auto;border-radius:14px;display:block;border:1px solid var(--line)}
 .tops{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.tops span{background:var(--leaf);color:var(--chip-ink);border-radius:999px;padding:7px 13px;font-size:var(--type-small);font-weight:700}
@@ -816,6 +818,17 @@ $("#pv").addEventListener("click",()=>mv(-1));$("#nx").addEventListener("click",
 pr.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();mv(e.key==="ArrowRight"?1:-1)}});
 const updatePrints=()=>{$("#pv").disabled=pr.scrollLeft<=1;$("#nx").disabled=pr.scrollLeft+pr.clientWidth>=pr.scrollWidth-1};
 pr.addEventListener("scroll",updatePrints,{passive:true});window.addEventListener("resize",updatePrints);updatePrints();
+document.querySelectorAll(".phase").forEach(phase=>{
+  const list=phase.querySelector(".covers"),title=phase.querySelector("h3"),head=document.createElement("div"),nav=document.createElement("div");
+  head.className="phase-head";nav.className="nav";
+  const buttons=[[-1,"Capas anteriores","←"],[1,"Próximas capas","→"]].map(([direction,label,arrow])=>{
+    const button=document.createElement("button");button.type="button";button.textContent=arrow;button.setAttribute("aria-label",`${label}: ${title.textContent}`);
+    button.addEventListener("click",()=>list.scrollBy({left:direction*(list.querySelector("img").getBoundingClientRect().width+parseFloat(getComputedStyle(list).gap)),behavior:motion()}));nav.append(button);return button;
+  });
+  phase.insertBefore(head,title);head.append(title,nav);
+  const update=()=>{nav.hidden=list.scrollWidth<=list.clientWidth+1;buttons[0].disabled=list.scrollLeft<=1;buttons[1].disabled=list.scrollLeft+list.clientWidth>=list.scrollWidth-1};
+  list.addEventListener("scroll",update,{passive:true});window.addEventListener("resize",update);update();
+});
 document.querySelectorAll(".covers,.vids").forEach(el=>{el.tabIndex=0;el.setAttribute("role","region");const title=el.closest(".phase")?.querySelector("h3")||el.closest("section").querySelector("h2");el.setAttribute("aria-label",title.textContent);el.addEventListener("keydown",e=>{if(e.target!==el||!["ArrowLeft","ArrowRight"].includes(e.key))return;e.preventDefault();el.scrollBy({left:(e.key==="ArrowRight"?1:-1)*el.clientWidth*.8,behavior:motion()})})});
 
 /* vídeos */
